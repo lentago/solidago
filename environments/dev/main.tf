@@ -183,6 +183,12 @@ module "dns" {
   create_alb_alias = true
   alb_dns_name     = module.alb.alb_dns_name
   alb_zone_id      = module.alb.alb_zone_id
+
+  # The domain sends no email (#167). SPF hard-fails all senders and DMARC
+  # rejects anything claiming to be from it, as for pondviewlane.com and
+  # essexcrossingatmontserrat.com. No MX. Add mail records here if that changes.
+  spf_txt   = "v=spf1 -all"
+  dmarc_txt = "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;"
 }
 module "alb" {
   source = "../../modules/alb"

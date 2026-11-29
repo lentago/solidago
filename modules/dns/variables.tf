@@ -37,3 +37,15 @@ variable "alb_zone_id" {
   type        = string
   default     = ""
 }
+
+variable "spf_txt" {
+  description = "Optional apex SPF TXT record value (e.g. \"v=spf1 -all\" for a no-mail domain). Empty string skips the record."
+  type        = string
+  default     = ""
+}
+
+variable "dmarc_txt" {
+  description = "Optional _dmarc TXT record value (e.g. \"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;\" for a no-mail domain). Empty string skips the record."
+  type        = string
+  default     = ""
+}
