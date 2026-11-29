@@ -95,6 +95,29 @@ resource "aws_route53_record" "alb_alias" {
   }
 }
 
+# --- No-mail records: SPF + DMARC ---
+# Same values the apex-domain module publishes for the other no-mail domains.
+# Both are skipped when the input is empty.
+resource "aws_route53_record" "spf" {
+  count = var.spf_txt == "" ? 0 : 1
+
+  zone_id = aws_route53_zone.this.zone_id
+  name    = var.domain_name
+  type    = "TXT"
+  ttl     = 300
+  records = [var.spf_txt]
+}
+
+resource "aws_route53_record" "dmarc" {
+  count = var.dmarc_txt == "" ? 0 : 1
+
+  zone_id = aws_route53_zone.this.zone_id
+  name    = "_dmarc.${var.domain_name}"
+  type    = "TXT"
+  ttl     = 300
+  records = [var.dmarc_txt]
+}
+
 moved {
   from = aws_route53_zone.main
   to   = aws_route53_zone.this
