@@ -87,10 +87,9 @@ jobs:
     runs-on: ubuntu-latest
     # Read-only plan environment; its OIDC sub is the plan role's only trust.
     environment: terraform-plan
-    # Hidden Pitzi Labs preview host is supplied from the repo Actions
-    # variable (not committed to source). Required by var.pitzilabs_preview_host.
+    # The hidden preview host is supplied from the repo Actions variable (not
+    # committed to source). Required by var.lentago_preview_host.
     env:
-      TF_VAR_pitzilabs_preview_host: ${{ vars.PITZILABS_PREVIEW_HOST }}
       TF_VAR_lentago_preview_host: ${{ vars.LENTAGO_PREVIEW_HOST }}
       TF_VAR_pondview_preview_host: ${{ vars.PONDVIEW_PREVIEW_HOST }}
       TF_VAR_grafana_cloud_account_id: ${{ vars.GRAFANA_CLOUD_ACCOUNT_ID }}
@@ -190,10 +189,9 @@ jobs:
     concurrency:
       group: terraform-apply
       cancel-in-progress: false
-    # Hidden Pitzi Labs preview host is supplied from the repo Actions
-    # variable (not committed to source). Required by var.pitzilabs_preview_host.
+    # The hidden preview host is supplied from the repo Actions variable (not
+    # committed to source). Required by var.lentago_preview_host.
     env:
-      TF_VAR_pitzilabs_preview_host: ${{ vars.PITZILABS_PREVIEW_HOST }}
       TF_VAR_lentago_preview_host: ${{ vars.LENTAGO_PREVIEW_HOST }}
       TF_VAR_pondview_preview_host: ${{ vars.PONDVIEW_PREVIEW_HOST }}
       TF_VAR_grafana_cloud_account_id: ${{ vars.GRAFANA_CLOUD_ACCOUNT_ID }}

@@ -40,3 +40,6 @@ override.tf.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+
+# Local tool logs (a ProxmoxMCP debug log was once committed by accident, #286)
+*.log
