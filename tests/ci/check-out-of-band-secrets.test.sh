@@ -24,7 +24,7 @@ check() {
   local out rc
   out=$(env PATH="$tmp/bin:$PATH" OOB_SM_LIST=/nonexistent "$@" 2>&1); rc=$?
   if [ "$rc" -ne "$want_rc" ] || ! grep -Eq "$want_re" <<<"$out"; then
-    echo "FAIL: $name (rc=$rc, want $want_rc)"; echo "$out" | sed 's/^/    /'; fail=1
+    echo "FAIL: $name (rc=$rc, want $want_rc)"; printf '%s\n' "$out" | cat -A | cut -c1-200; fail=1
   elif grep -q "s3cr3t-token" <<<"$out"; then
     echo "FAIL: $name leaked the value"; fail=1
   else
