@@ -25,8 +25,10 @@
 # secretsmanager:* grant in modules/iam.
 #
 # Only the shape is tested. The value is masked in the job log and never
-# printed. Called by the apply job of .github/workflows/terraform.yml; the
-# apply role's OutOfBandSecretCheck statement (modules/iam) grants the reads.
+# printed. Called by the apply job of .github/workflows/terraform.yml. In
+# modules/iam the apply role's OutOfBandSecretCheck statement grants the SSM
+# reads; the Secrets Manager reads come from the secretsmanager:* grant in
+# TerraformInfraManagement, so narrowing that statement would break this check.
 set -uo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
